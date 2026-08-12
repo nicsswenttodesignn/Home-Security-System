@@ -1,0 +1,907 @@
+// ==========================================
+// HOME SECURITY SYSTEM
+// JavaScript for ESP32 Dashboard
+// ==========================================
+
+
+// ==========================================
+// DATE AND TIME
+// ==========================================
+
+function updateDateTime() {
+
+    const now = new Date();
+
+    const dateOptions = {
+        year: "numeric",
+        month: "long",
+        day: "numeric"
+    };
+
+    document.getElementById("date").textContent =
+        now.toLocaleDateString(undefined, dateOptions);
+
+    document.getElementById("time").textContent =
+        now.toLocaleTimeString();
+}
+
+// Update every second
+setInterval(updateDateTime, 1000);
+
+// Run immediately
+updateDateTime();
+
+
+// ==========================================
+// UPDATE SENSOR STATUS
+// ==========================================
+
+function updateSensor(sensor, triggered, normalText, triggeredText) {
+
+    const card = document.getElementById(sensor + "-card");
+    const status = document.getElementById(sensor + "-status");
+    const reading = document.getElementById(sensor + "-reading");
+
+    if (triggered) {
+
+        // Change card to triggered
+        card.classList.add("triggered");
+
+        // Change status
+        status.className = "status triggered";
+
+        status.innerHTML =
+            '<span class="status-dot"></span> TRIGGERED';
+
+        // Change reading
+        reading.textContent = triggeredText;
+
+    } else {
+
+        // Return card to normal
+        card.classList.remove("triggered");
+
+        // Change status
+        status.className = "status safe";
+
+        status.innerHTML =
+            '<span class="status-dot"></span> SAFE';
+
+        // Change reading
+        reading.textContent = normalText;
+    }
+}
+
+
+// ==========================================
+// UPDATE ALARM
+// ==========================================
+
+function updateAlarm(alarmOn) {
+
+    const alarm = document.getElementById("alarm-status");
+
+    if (alarmOn) {
+
+        alarm.classList.add("on");
+
+        alarm.innerHTML =
+            "<span>●</span> ALARM ON";
+
+    } else {
+
+        alarm.classList.remove("on");
+
+        alarm.innerHTML =
+            "<span>●</span> ALARM OFF";
+    }
+}
+
+
+// ==========================================
+// UPDATE ALL FIVE SENSORS
+// ==========================================
+
+function updateDashboard(data) {
+
+    // 1. PIR MOTION
+    updateSensor(
+        "pir",
+        data.pir,
+        "No Motion",
+        "Motion Detected"
+    );
+
+
+    // 2. DOOR
+    updateSensor(
+        "door",
+        data.door,
+        "Door Closed",
+        "Door Opened"
+    );
+
+
+    // 3. FLAME
+    updateSensor(
+        "flame",
+        data.flame,
+        "No Flame",
+        "Flame Detected"
+    );
+
+
+    // 4. SOUND
+    updateSensor(
+        "sound",
+        data.sound,
+        "Normal Sound Level",
+        "Loud Sound Detected"
+    );
+
+
+    // 5. LIGHT
+    updateSensor(
+        "light",
+        data.light,
+        "Normal Light Level",
+        "Unusual Light Change"
+    );
+
+
+    // ==========================================
+    // ALARM
+    // ==========================================
+
+    // Alarm turns ON if ANY sensor is triggered
+
+    const alarmOn =
+        data.pir ||
+        data.door ||
+        data.flame ||
+        data.sound ||
+        data.light;
+
+    updateAlarm(alarmOn);
+
+
+    // ==========================================
+    // LAST UPDATE
+    // ==========================================
+
+    document.getElementById("last-update").textContent =
+        new Date().toLocaleTimeString();
+}
+
+
+// ==========================================
+// GET DATA FROM ESP32
+// ==========================================
+
+async function getSensorData() {
+
+    try {
+
+        // Ask the ESP32 for the latest sensor readings
+
+        const response = await fetch("/api/status");
+
+        if (!response.ok) {
+            throw new Error("ESP32 unavailable");
+        }
+
+        const data = await response.json();
+
+        // Send the data to the dashboard
+
+        updateDashboard(data);
+
+    } catch (error) {
+
+        console.log("Waiting for ESP32...", error);
+
+        // Don't show fake sensor data.
+        // Keep the dashboard waiting until
+        // the ESP32 is connected.
+    }
+}
+
+
+// ==========================================
+// CHECK ESP32 EVERY SECOND
+// ==========================================
+
+setInterval(getSensorData, 1000);
+
+// Get the first reading immediately
+getSensorData();
+
+
+On Wed, Aug 12, 2026 at 2:07 PM Alexei Egao <egaoalexei@gmail.com> wrote:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Home Security System</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, Helvetica, sans-serif;
+            background: #f4f7fb;
+            color: #1f2937;
+        }
+
+        /* HEADER */
+        header {
+            background: #172554;
+            color: white;
+            padding: 28px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        header p {
+            opacity: 0.85;
+            font-size: 15px;
+        }
+
+        /* MAIN */
+        .container {
+            width: 92%;
+            max-width: 1100px;
+            margin: 30px auto;
+        }
+
+        /* DATE & TIME */
+        .datetime {
+            background: white;
+            border-radius: 14px;
+            padding: 18px 22px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .datetime h2 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        #date {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        #time {
+            font-size: 22px;
+            font-weight: bold;
+            margin-top: 5px;
+        }
+
+        /* SENSOR GRID */
+        .section-title {
+            margin-bottom: 15px;
+            font-size: 21px;
+        }
+
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 18px;
+        }
+
+        .sensor-card {
+            background: white;
+            border-radius: 16px;
+            padding: 22px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+            border-left: 6px solid #16a34a;
+            transition: 0.2s;
+        }
+
+        .sensor-card.triggered {
+            border-left-color: #dc2626;
+        }
+
+        .sensor-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+        }
+
+        .sensor-name {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .sensor-icon {
+            font-size: 30px;
+        }
+
+        .sensor-name h3 {
+            font-size: 17px;
+        }
+
+        .sensor-name p {
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 4px;
+        }
+
+        /* STATUS */
+        .status {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 7px 11px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .safe {
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .triggered {
+            background: #fee2e2;
+            color: #991b1b;
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: currentColor;
+        }
+
+        /* SENSOR READING */
+        .reading {
+            margin-top: 18px;
+            padding-top: 15px;
+            border-top: 1px solid #e5e7eb;
+            color: #475569;
+            font-size: 14px;
+        }
+
+        .reading strong {
+            color: #1f2937;
+        }
+
+        /* ALARM */
+        .alarm-box {
+            margin-top: 30px;
+            background: white;
+            border-radius: 16px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+        }
+
+        .alarm-box h2 {
+            margin-bottom: 15px;
+        }
+
+        .alarm-status {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 40px;
+            font-size: 18px;
+            font-weight: bold;
+            background: #dcfce7;
+            color: #166534;
+        }
+
+        .alarm-status.on {
+            background: #fee2e2;
+            color: #991b1b;
+            animation: alarmPulse 0.8s infinite alternate;
+        }
+
+        @keyframes alarmPulse {
+            from {
+                transform: scale(1);
+            }
+
+            to {
+                transform: scale(1.04);
+            }
+        }
+
+        /* LAST UPDATE */
+        .last-update {
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            margin-top: 25px;
+        }
+
+        /* FOOTER */
+        footer {
+            text-align: center;
+            padding: 25px 15px;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        /* MOBILE */
+        @media (max-width: 700px) {
+            header h1 {
+                font-size: 24px;
+            }
+
+            .sensor-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .sensor-top {
+                align-items: flex-start;
+            }
+
+            .status {
+                font-size: 11px;
+            }
+
+            .sensor-name h3 {
+                font-size: 15px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <h1>🏠 HOME SECURITY SYSTEM</h1>
+        <p>Real-Time Security Monitoring Dashboard</p>
+    </header>
+
+    <main class="container">
+
+        <!-- DATE AND TIME -->
+        <section class="datetime">
+            <h2>📅 Current Date & Time</h2>
+            <div id="date">Loading date...</div>
+            <div id="time">Loading time...</div>
+        </section>
+
+
+        <!-- SENSOR STATUS -->
+        <h2 class="section-title">Sensor Status</h2>
+
+        <section class="sensor-grid">
+
+            <!-- PIR -->
+            <div class="sensor-card" id="pir-card">
+                <div class="sensor-top">
+                    <div class="sensor-name">
+                        <div class="sensor-icon">👤</div>
+
+                        <div>
+                            <h3>PIR Motion Sensor</h3>
+                            <p>Detects movement</p>
+                        </div>
+                    </div>
+
+                    <div class="status safe" id="pir-status">
+                        <span class="status-dot"></span>
+                        SAFE
+                    </div>
+                </div>
+
+                <div class="reading">
+                    Reading:
+                    <strong id="pir-reading">No Motion</strong>
+                </div>
+            </div>
+
+
+            <!-- DOOR -->
+            <div class="sensor-card" id="door-card">
+                <div class="sensor-top">
+                    <div class="sensor-name">
+                        <div class="sensor-icon">🚪</div>
+
+                        <div>
+                            <h3>Door Open Detector</h3>
+                            <p>Detects door opening</p>
+                        </div>
+                    </div>
+
+                    <div class="status safe" id="door-status">
+                        <span class="status-dot"></span>
+                        SAFE
+                    </div>
+                </div>
+
+                <div class="reading">
+                    Reading:
+                    <strong id="door-reading">Door Closed</strong>
+                </div>
+            </div>
+
+
+            <!-- FLAME -->
+            <div class="sensor-card" id="flame-card">
+                <div class="sensor-top">
+                    <div class="sensor-name">
+                        <div class="sensor-icon">🔥</div>
+
+                        <div>
+                            <h3>Flame Sensor</h3>
+                            <p>Detects possible fire</p>
+                        </div>
+                    </div>
+
+                    <div class="status safe" id="flame-status">
+                        <span class="status-dot"></span>
+                        SAFE
+                    </div>
+                </div>
+
+                <div class="reading">
+                    Reading:
+                    <strong id="flame-reading">No Flame</strong>
+                </div>
+            </div>
+
+
+            <!-- SOUND -->
+            <div class="sensor-card" id="sound-card">
+                <div class="sensor-top">
+                    <div class="sensor-name">
+                        <div class="sensor-icon">🎤</div>
+
+                        <div>
+                            <h3>Sound Sensor</h3>
+                            <p>Detects loud sounds</p>
+                        </div>
+                    </div>
+
+                    <div class="status safe" id="sound-status">
+                        <span class="status-dot"></span>
+                        NORMAL
+                    </div>
+                </div>
+
+                <div class="reading">
+                    Reading:
+                    <strong id="sound-reading">Normal Sound Level</strong>
+                </div>
+            </div>
+
+
+            <!-- LIGHT -->
+            <div class="sensor-card" id="light-card">
+                <div class="sensor-top">
+                    <div class="sensor-name">
+                        <div class="sensor-icon">☀️</div>
+
+                        <div>
+                            <h3>LDR Light Sensor</h3>
+                            <p>Detects light changes</p>
+                        </div>
+                    </div>
+
+                    <div class="status safe" id="light-status">
+                        <span class="status-dot"></span>
+                        NORMAL
+                    </div>
+                </div>
+
+                <div class="reading">
+                    Reading:
+                    <strong id="light-reading">Normal Light Level</strong>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- ALARM -->
+        <section class="alarm-box">
+
+            <h2>🔊 Alarm Status</h2>
+
+            <div class="alarm-status" id="alarm-status">
+                <span>●</span>
+                ALARM OFF
+            </div>
+
+        </section>
+
+
+        <!-- LAST UPDATE -->
+        <div class="last-update">
+            Last system update:
+            <strong id="last-update">Waiting for data...</strong>
+        </div>
+
+    </main>
+
+
+    <footer>
+        Home Security System • ESP32 IoT Project
+    </footer>
+
+
+    <script>
+
+        /* ==========================================
+           DATE AND TIME
+        ========================================== */
+
+        function updateDateTime() {
+
+            const now = new Date();
+
+            const dateOptions = {
+                year: "numeric",
+                month: "long",
+                day: "numeric"
+            };
+
+            document.getElementById("date").textContent =
+                now.toLocaleDateString(undefined, dateOptions);
+
+            document.getElementById("time").textContent =
+                now.toLocaleTimeString();
+        }
+
+        setInterval(updateDateTime, 1000);
+        updateDateTime();
+
+
+        /* ==========================================
+           SENSOR STATUS FUNCTION
+        ========================================== */
+
+        function updateSensor(sensor, triggered, normalText, triggeredText) {
+
+            const card = document.getElementById(sensor + "-card");
+            const status = document.getElementById(sensor + "-status");
+            const reading = document.getElementById(sensor + "-reading");
+
+            if (triggered) {
+
+                card.classList.add("triggered");
+
+                status.className = "status triggered";
+
+                status.innerHTML =
+                    '<span class="status-dot"></span> TRIGGERED';
+
+                reading.textContent = triggeredText;
+
+            } else {
+
+                card.classList.remove("triggered");
+
+                status.className = "status safe";
+
+                status.innerHTML =
+                    '<span class="status-dot"></span> SAFE';
+
+                reading.textContent = normalText;
+            }
+        }
+
+
+        /* ==========================================
+           ALARM
+        ========================================== */
+
+        function updateAlarm(alarmOn) {
+
+            const alarm = document.getElementById("alarm-status");
+
+            if (alarmOn) {
+
+                alarm.classList.add("on");
+
+                alarm.innerHTML =
+                    "<span>●</span> ALARM ON";
+
+            } else {
+
+                alarm.classList.remove("on");
+
+                alarm.innerHTML =
+                    "<span>●</span> ALARM OFF";
+            }
+        }
+
+
+        /* ==========================================
+           DEMO SENSOR DATA
+           
+           FOR NOW THIS IS DEMO DATA.
+           LATER WE WILL REPLACE THIS WITH
+           DATA RECEIVED FROM THE ESP32.
+        ========================================== */
+
+        function demoSystem() {
+
+            // All sensors initially safe
+            const pir = false;
+            const door = false;
+            const flame = false;
+            const sound = false;
+            const light = false;
+
+            updateSensor(
+                "pir",
+                pir,
+                "No Motion",
+                "Motion Detected"
+            );
+
+            updateSensor(
+                "door",
+                door,
+                "Door Closed",
+                "Door Opened"
+            );
+
+            updateSensor(
+                "flame",
+                flame,
+                "No Flame",
+                "Flame Detected"
+            );
+
+            updateSensor(
+                "sound",
+                sound,
+                "Normal Sound Level",
+                "Loud Sound Detected"
+            );
+
+            updateSensor(
+                "light",
+                light,
+                "Normal Light Level",
+                "Unusual Light Change"
+            );
+
+            // Alarm turns ON if any sensor is triggered
+            const alarmOn =
+                pir ||
+                door ||
+                flame ||
+                sound ||
+                light;
+
+            updateAlarm(alarmOn);
+
+            document.getElementById("last-update").textContent =
+                new Date().toLocaleTimeString();
+        }
+
+
+        /* ==========================================
+           ESP32 CONNECTION
+           
+           LATER WE WILL USE SOMETHING LIKE:
+
+           fetch("/api/status")
+
+           TO GET REAL SENSOR DATA FROM THE ESP32.
+        ========================================== */
+
+        async function getSensorData() {
+
+            /*
+            Example expected ESP32 response:
+
+            {
+                "pir": false,
+                "door": false,
+                "flame": false,
+                "sound": false,
+                "light": false
+            }
+
+            */
+
+            try {
+
+                const response = await fetch("/api/status");
+
+                if (!response.ok) {
+                    throw new Error("ESP32 unavailable");
+                }
+
+                const data = await response.json();
+
+                updateSensor(
+                    "pir",
+                    data.pir,
+                    "No Motion",
+                    "Motion Detected"
+                );
+
+                updateSensor(
+                    "door",
+                    data.door,
+                    "Door Closed",
+                    "Door Opened"
+                );
+
+                updateSensor(
+                    "flame",
+                    data.flame,
+                    "No Flame",
+                    "Flame Detected"
+                );
+
+                updateSensor(
+                    "sound",
+                    data.sound,
+                    "Normal Sound Level",
+                    "Loud Sound Detected"
+                );
+
+                updateSensor(
+                    "light",
+                    data.light,
+                    "Normal Light Level",
+                    "Unusual Light Change"
+                );
+
+                const alarmOn =
+                    data.pir ||
+                    data.door ||
+                    data.flame ||
+                    data.sound ||
+                    data.light;
+
+                updateAlarm(alarmOn);
+
+                document.getElementById("last-update").textContent =
+                    new Date().toLocaleTimeString();
+
+            } catch (error) {
+
+                /*
+                The ESP32 connection isn't set up yet,
+                so the page temporarily uses demo data.
+                */
+
+                demoSystem();
+            }
+        }
+
+
+        /* ==========================================
+           UPDATE SENSOR DATA
+           EVERY 1 SECOND
+        ========================================== */
+
+        setInterval(getSensorData, 1000);
+
+        getSensorData();
+
+    </script>
+
+</body>
+</html>
