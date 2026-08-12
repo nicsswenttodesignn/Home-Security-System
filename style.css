@@ -1,0 +1,395 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f4f7fb;
+    color: #1f2937;
+    min-height: 100vh;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+    background: #172554;
+    color: white;
+    padding: 28px 20px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 30px;
+    margin-bottom: 8px;
+}
+
+header p {
+    opacity: 0.85;
+    font-size: 15px;
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.container {
+    width: 92%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+
+/* ==========================================
+   DATE AND TIME
+========================================== */
+
+.datetime {
+    background: white;
+    border-radius: 14px;
+    padding: 18px 22px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.datetime h2 {
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+#date {
+    color: #64748b;
+    font-size: 14px;
+}
+
+#time {
+    font-size: 22px;
+    font-weight: bold;
+    margin-top: 5px;
+}
+
+
+/* ==========================================
+   SECTION TITLE
+========================================== */
+
+.section-title {
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+
+/* ==========================================
+   SENSOR GRID
+========================================== */
+
+.sensor-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+
+/* ==========================================
+   SENSOR CARDS
+========================================== */
+
+.sensor-card {
+    background: white;
+    border-radius: 16px;
+    padding: 22px;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+
+    border-left: 6px solid #16a34a;
+
+    transition:
+        transform 0.2s ease,
+        box-shadow 0.2s ease,
+        border-color 0.2s ease;
+}
+
+.sensor-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+}
+
+
+/* Triggered card */
+
+.sensor-card.triggered {
+    border-left-color: #dc2626;
+}
+
+
+/* ==========================================
+   SENSOR TOP SECTION
+========================================== */
+
+.sensor-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+
+/* ==========================================
+   SENSOR NAME
+========================================== */
+
+.sensor-name {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.sensor-icon {
+    font-size: 30px;
+}
+
+.sensor-name h3 {
+    font-size: 17px;
+}
+
+.sensor-name p {
+    color: #64748b;
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+
+/* ==========================================
+   STATUS BADGES
+========================================== */
+
+.status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+
+    padding: 7px 11px;
+
+    border-radius: 30px;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    white-space: nowrap;
+}
+
+
+/* Safe */
+
+.status.safe {
+    background: #dcfce7;
+    color: #166534;
+}
+
+
+/* Triggered */
+
+.status.triggered {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+
+/* Status dot */
+
+.status-dot {
+    width: 9px;
+    height: 9px;
+
+    border-radius: 50%;
+
+    background: currentColor;
+}
+
+
+/* ==========================================
+   SENSOR READING
+========================================== */
+
+.reading {
+    margin-top: 18px;
+
+    padding-top: 15px;
+
+    border-top: 1px solid #e5e7eb;
+
+    color: #475569;
+
+    font-size: 14px;
+}
+
+.reading strong {
+    color: #1f2937;
+}
+
+
+/* ==========================================
+   ALARM SECTION
+========================================== */
+
+.alarm-box {
+    margin-top: 30px;
+
+    background: white;
+
+    border-radius: 16px;
+
+    padding: 25px;
+
+    text-align: center;
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+}
+
+.alarm-box h2 {
+    margin-bottom: 15px;
+}
+
+
+/* ==========================================
+   ALARM STATUS
+========================================== */
+
+.alarm-status {
+    display: inline-flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 10px;
+
+    padding: 14px 28px;
+
+    border-radius: 40px;
+
+    font-size: 18px;
+
+    font-weight: bold;
+
+    background: #dcfce7;
+    color: #166534;
+}
+
+
+/* Alarm ON */
+
+.alarm-status.on {
+    background: #fee2e2;
+    color: #991b1b;
+
+    animation: alarmPulse 0.8s infinite alternate;
+}
+
+
+/* ==========================================
+   ALARM ANIMATION
+========================================== */
+
+@keyframes alarmPulse {
+
+    from {
+        transform: scale(1);
+    }
+
+    to {
+        transform: scale(1.04);
+    }
+}
+
+
+/* ==========================================
+   LAST UPDATE
+========================================== */
+
+.last-update {
+    text-align: center;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    margin-top: 25px;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    text-align: center;
+
+    padding: 25px 15px;
+
+    color: #64748b;
+
+    font-size: 13px;
+}
+
+
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .sensor-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .sensor-top {
+        align-items: flex-start;
+    }
+
+    .status {
+        font-size: 11px;
+    }
+
+    .sensor-name h3 {
+        font-size: 15px;
+    }
+
+    .sensor-icon {
+        font-size: 25px;
+    }
+}
+
+
+/* ==========================================
+   SMALL PHONE
+========================================== */
+
+@media (max-width: 450px) {
+
+    .container {
+        width: 94%;
+        margin: 20px auto;
+    }
+
+    .sensor-card {
+        padding: 18px;
+    }
+
+    .sensor-top {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .alarm-status {
+        width: 100%;
+    }
+}
