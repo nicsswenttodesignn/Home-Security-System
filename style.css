@@ -393,3 +393,313 @@ footer {
         width: 100%;
     }
 }
+
+
+/* ==========================================
+   NEW COLOR PALETTE DESIGN
+   ========================================== */
+
+:root {
+
+    --ivory-mist: #FFFAE9;
+    --soft-peach: #F2D9A4;
+    --tea-green: #D2E5C5;
+    --brown-red: #A43032;
+    --olive: #828700;
+
+}
+
+
+/* ==========================================
+   BODY DESIGN
+========================================== */
+
+body {
+
+    background: var(--ivory-mist);
+
+    color: var(--brown-red);
+
+}
+
+
+/* ==========================================
+   HEADER DESIGN
+========================================== */
+
+header {
+
+    background: var(--brown-red);
+
+    color: var(--ivory-mist);
+
+    border-bottom: 5px solid var(--olive);
+
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.container {
+
+    position: relative;
+
+}
+
+
+/* ==========================================
+   DATE & TIME
+========================================== */
+
+.datetime {
+
+    background: var(--soft-peach);
+
+    border: 2px solid rgba(130, 135, 0, 0.2);
+
+    box-shadow:
+        0 6px 20px rgba(130, 135, 0, 0.15);
+
+}
+
+.datetime h2 {
+
+    color: var(--brown-red);
+
+}
+
+#date {
+
+    color: #77684f;
+
+}
+
+#time {
+
+    color: var(--olive);
+
+}
+
+
+/* ==========================================
+   SECTION TITLE
+========================================== */
+
+.section-title {
+
+    color: var(--brown-red);
+
+}
+
+
+/* ==========================================
+   SENSOR CARDS
+========================================== */
+
+.sensor-card {
+
+    background: #FFFDF3;
+
+    border-left-color: var(--olive);
+
+    box-shadow:
+        0 6px 18px rgba(130, 135, 0, 0.12);
+
+}
+
+.sensor-card:hover {
+
+    box-shadow:
+        0 10px 25px rgba(130, 135, 0, 0.20);
+
+}
+
+
+/* ==========================================
+   SENSOR TEXT
+========================================== */
+
+.sensor-name h3 {
+
+    color: var(--brown-red);
+
+}
+
+.sensor-name p {
+
+    color: #7b6b5c;
+
+}
+
+.reading {
+
+    border-top-color: rgba(130, 135, 0, 0.2);
+
+}
+
+.reading strong {
+
+    color: var(--olive);
+
+}
+
+
+/* ==========================================
+   SAFE STATUS
+========================================== */
+
+.status.safe {
+
+    background: var(--tea-green);
+
+    color: var(--olive);
+
+}
+
+
+/* ==========================================
+   TRIGGERED STATUS
+========================================== */
+
+.status.triggered {
+
+    background: #F2C5C5;
+
+    color: var(--brown-red);
+
+}
+
+
+/* ==========================================
+   TRIGGERED SENSOR CARD
+========================================== */
+
+.sensor-card.triggered {
+
+    border-left-color: var(--brown-red);
+
+}
+
+
+/* ==========================================
+   ALARM BOX
+========================================== */
+
+.alarm-box {
+
+    background: var(--soft-peach);
+
+    border: 2px solid rgba(130, 135, 0, 0.15);
+
+    box-shadow:
+        0 6px 20px rgba(130, 135, 0, 0.15);
+
+}
+
+.alarm-box h2 {
+
+    color: var(--brown-red);
+
+}
+
+
+/* ==========================================
+   SAFE ALARM
+========================================== */
+
+.alarm-status {
+
+    background: var(--tea-green);
+
+    color: var(--olive);
+
+}
+
+
+/* ==========================================
+   ACTIVE ALARM
+========================================== */
+
+.alarm-status.on {
+
+    background: var(--brown-red);
+
+    color: var(--ivory-mist);
+
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+
+    background: var(--brown-red);
+
+    color: var(--soft-peach);
+
+}
+
+
+/* ==========================================
+   SOFT BACKGROUND GLOW
+========================================== */
+
+body::before {
+
+    content: "";
+
+    position: fixed;
+
+    width: 350px;
+
+    height: 350px;
+
+    background: var(--tea-green);
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    opacity: 0.45;
+
+    top: -150px;
+
+    right: -100px;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
+
+body::after {
+
+    content: "";
+
+    position: fixed;
+
+    width: 300px;
+
+    height: 300px;
+
+    background: var(--soft-peach);
+
+    border-radius: 50%;
+
+    filter: blur(100px);
+
+    opacity: 0.5;
+
+    bottom: -120px;
+
+    left: -100px;
+
+    pointer-events: none;
+
+    z-index: -1;
+
+}
