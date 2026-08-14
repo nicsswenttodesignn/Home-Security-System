@@ -703,3 +703,271 @@ body::after {
     z-index: -1;
 
 }
+
+/* ==========================================
+   FINAL PALETTE FINISH
+========================================== */
+
+body {
+    background:
+        radial-gradient(
+            circle at 85% 10%,
+            rgba(210, 229, 197, 0.8),
+            transparent 30%
+        ),
+        radial-gradient(
+            circle at 10% 90%,
+            rgba(242, 217, 164, 0.7),
+            transparent 35%
+        ),
+        #FFFAE9;
+}
+
+
+/* ==========================================
+   HEADER
+========================================== */
+
+header {
+    background: rgba(164, 48, 50, 0.96);
+    padding: 28px 20px;
+    border-bottom: 5px solid #828700;
+
+    box-shadow:
+        0 8px 25px rgba(164, 48, 50, 0.18);
+}
+
+header h1 {
+    color: #FFFAE9;
+}
+
+header p {
+    color: #F2D9A4;
+}
+
+
+/* ==========================================
+   MAIN CONTAINER
+========================================== */
+
+.container {
+    max-width: 1100px;
+}
+
+
+/* ==========================================
+   DATE & TIME
+========================================== */
+
+.datetime {
+    background: rgba(242, 217, 164, 0.85);
+
+    border: 1px solid rgba(130, 135, 0, 0.15);
+
+    box-shadow:
+        0 8px 25px rgba(130, 135, 0, 0.12);
+}
+
+.datetime h2 {
+    color: #A43032;
+}
+
+#date {
+    color: #77684F;
+}
+
+#time {
+    color: #828700;
+}
+
+
+/* ==========================================
+   SECTION TITLE
+========================================== */
+
+.section-title {
+    color: #A43032;
+}
+
+
+/* ==========================================
+   SENSOR GRID
+========================================== */
+
+.sensor-grid {
+    gap: 22px;
+}
+
+
+/* ==========================================
+   SENSOR CARDS
+========================================== */
+
+.sensor-card {
+    background: rgba(255, 253, 243, 0.95);
+
+    border-left: 6px solid #828700;
+
+    border-radius: 20px;
+
+    box-shadow:
+        0 8px 25px rgba(130, 135, 0, 0.12);
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease;
+}
+
+.sensor-card:hover {
+    transform: translateY(-6px);
+
+    box-shadow:
+        0 14px 30px rgba(130, 135, 0, 0.18);
+}
+
+
+/* ==========================================
+   SENSOR ICON
+========================================== */
+
+.sensor-icon {
+    color: #A43032;
+}
+
+
+/* ==========================================
+   SENSOR NAME
+========================================== */
+
+.sensor-name h3 {
+    color: #A43032;
+}
+
+.sensor-name p {
+    color: #77684F;
+}
+
+
+/* ==========================================
+   SAFE STATUS
+========================================== */
+
+.status.safe {
+    background: #D2E5C5;
+    color: #828700;
+}
+
+
+/* ==========================================
+   TRIGGERED STATUS
+========================================== */
+
+.status.triggered {
+    background: #F2C5C5;
+    color: #A43032;
+}
+
+
+/* ==========================================
+   READING
+========================================== */
+
+.reading {
+    border-top: 1px solid rgba(130, 135, 0, 0.18);
+    color: #77684F;
+}
+
+.reading strong {
+    color: #A43032;
+}
+
+
+/* ==========================================
+   ALARM BOX
+========================================== */
+
+.alarm-box {
+    background: rgba(242, 217, 164, 0.85);
+
+    border-radius: 20px;
+
+    border: 1px solid rgba(130, 135, 0, 0.15);
+
+    box-shadow:
+        0 8px 25px rgba(130, 135, 0, 0.12);
+}
+
+.alarm-box h2 {
+    color: #A43032;
+}
+
+
+/* ==========================================
+   ALARM STATUS
+========================================== */
+
+.alarm-status {
+    background: #D2E5C5;
+    color: #828700;
+}
+
+.alarm-status.on {
+    background: #A43032;
+    color: #FFFAE9;
+}
+
+
+/* ==========================================
+   LAST UPDATE
+========================================== */
+
+.last-update {
+    color: #77684F;
+}
+
+
+/* ==========================================
+   FOOTER
+========================================== */
+
+footer {
+    background: #A43032;
+    color: #F2D9A4;
+}
+
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 700px) {
+
+    header {
+        padding: 22px 15px;
+    }
+
+    header h1 {
+        font-size: 24px;
+    }
+
+    .datetime {
+        padding: 18px;
+    }
+
+    .sensor-grid {
+        gap: 15px;
+    }
+
+}
+
+@media (max-width: 450px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .sensor-card {
+        border-left-width: 5px;
+    }
+
+}
