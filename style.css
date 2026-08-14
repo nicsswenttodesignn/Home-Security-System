@@ -1,14 +1,136 @@
-* {
-    box-sizing: border-box;
-    margin: 0;
-    padding: 0;
+/* ==========================================
+   ✦ CUTE SENSOR DASHBOARD ✦
+   COLOR PALETTE
+========================================== */
+
+:root {
+
+    --ivory: #FFFAE9;
+    --peach: #F2D9A4;
+    --green: #D2E5C5;
+    --red: #A43032;
+    --olive: #828700;
+
+    --dark-red: #7F2729;
+    --cream: #FFFDF5;
+    --brown: #765C4A;
+    --soft-brown: #9A806B;
+
+    --shadow:
+        0 8px 25px rgba(130, 135, 0, 0.13);
+
+    --shadow-hover:
+        0 14px 35px rgba(130, 135, 0, 0.20);
+
 }
 
+
+/* ==========================================
+   RESET
+========================================== */
+
+* {
+
+    box-sizing: border-box;
+
+    margin: 0;
+
+    padding: 0;
+
+}
+
+
+/* ==========================================
+   BODY
+========================================== */
+
 body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f7fb;
-    color: #1f2937;
+
+    font-family:
+        Arial,
+        Helvetica,
+        sans-serif;
+
     min-height: 100vh;
+
+    color: var(--brown);
+
+    background:
+
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(210, 229, 197, 0.65),
+            transparent 25%
+        ),
+
+        radial-gradient(
+            circle at 90% 20%,
+            rgba(242, 217, 164, 0.65),
+            transparent 28%
+        ),
+
+        radial-gradient(
+            circle at 80% 90%,
+            rgba(210, 229, 197, 0.55),
+            transparent 30%
+        ),
+
+        var(--ivory);
+
+    position: relative;
+
+    overflow-x: hidden;
+
+}
+
+
+/* ==========================================
+   DECORATIVE BACKGROUND SPARKLES
+========================================== */
+
+body::before {
+
+    content: "✦";
+
+    position: fixed;
+
+    top: 110px;
+
+    left: 5%;
+
+    font-size: 55px;
+
+    color: var(--red);
+
+    opacity: 0.15;
+
+    pointer-events: none;
+
+    animation: sparkleFloat 4s ease-in-out infinite;
+
+}
+
+
+body::after {
+
+    content: "✦";
+
+    position: fixed;
+
+    right: 7%;
+
+    bottom: 15%;
+
+    font-size: 70px;
+
+    color: var(--olive);
+
+    opacity: 0.13;
+
+    pointer-events: none;
+
+    animation: sparkleFloat 5s ease-in-out infinite reverse;
+
 }
 
 
@@ -17,20 +139,96 @@ body {
 ========================================== */
 
 header {
-    background: #172554;
-    color: white;
-    padding: 28px 20px;
+
+    background: var(--red);
+
+    color: var(--ivory);
+
+    padding: 30px 20px;
+
     text-align: center;
+
+    position: relative;
+
+    overflow: hidden;
+
+    box-shadow:
+        0 8px 25px rgba(164, 48, 50, 0.20);
+
 }
+
+
+/* Decorative header circles */
+
+header::before {
+
+    content: "";
+
+    position: absolute;
+
+    width: 180px;
+
+    height: 180px;
+
+    border-radius: 50%;
+
+    background: rgba(242, 217, 164, 0.12);
+
+    top: -100px;
+
+    left: -50px;
+
+}
+
+
+header::after {
+
+    content: "";
+
+    position: absolute;
+
+    width: 140px;
+
+    height: 140px;
+
+    border-radius: 50%;
+
+    background: rgba(210, 229, 197, 0.12);
+
+    bottom: -90px;
+
+    right: -30px;
+
+}
+
 
 header h1 {
+
     font-size: 30px;
+
     margin-bottom: 8px;
+
+    position: relative;
+
+    z-index: 2;
+
+    letter-spacing: 1px;
+
 }
 
+
 header p {
-    opacity: 0.85;
+
+    opacity: 0.9;
+
     font-size: 15px;
+
+    color: var(--peach);
+
+    position: relative;
+
+    z-index: 2;
+
 }
 
 
@@ -39,9 +237,15 @@ header p {
 ========================================== */
 
 .container {
+
     width: 92%;
+
     max-width: 1100px;
-    margin: 30px auto;
+
+    margin: 35px auto;
+
+    position: relative;
+
 }
 
 
@@ -50,27 +254,77 @@ header p {
 ========================================== */
 
 .datetime {
-    background: white;
-    border-radius: 14px;
-    padding: 18px 22px;
-    margin-bottom: 25px;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+
+    background: rgba(242, 217, 164, 0.78);
+
+    border: 1px solid rgba(130, 135, 0, 0.12);
+
+    border-radius: 22px;
+
+    padding: 20px 24px;
+
+    margin-bottom: 28px;
+
+    box-shadow: var(--shadow);
+
+    position: relative;
+
+    overflow: hidden;
+
 }
+
+
+/* little decoration */
+
+.datetime::after {
+
+    content: "✦";
+
+    position: absolute;
+
+    right: 22px;
+
+    top: 15px;
+
+    font-size: 28px;
+
+    color: var(--red);
+
+    opacity: 0.35;
+
+}
+
 
 .datetime h2 {
+
     font-size: 17px;
-    margin-bottom: 6px;
+
+    margin-bottom: 7px;
+
+    color: var(--red);
+
 }
+
 
 #date {
-    color: #64748b;
+
+    color: var(--soft-brown);
+
     font-size: 14px;
+
 }
 
+
 #time {
-    font-size: 22px;
+
+    color: var(--olive);
+
+    font-size: 23px;
+
     font-weight: bold;
-    margin-top: 5px;
+
+    margin-top: 6px;
+
 }
 
 
@@ -79,8 +333,15 @@ header p {
 ========================================== */
 
 .section-title {
-    margin-bottom: 15px;
-    font-size: 21px;
+
+    margin-bottom: 18px;
+
+    font-size: 22px;
+
+    color: var(--red);
+
+    letter-spacing: 0.3px;
+
 }
 
 
@@ -89,9 +350,14 @@ header p {
 ========================================== */
 
 .sensor-grid {
+
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 18px;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 22px;
+
 }
 
 
@@ -100,42 +366,97 @@ header p {
 ========================================== */
 
 .sensor-card {
-    background: white;
-    border-radius: 16px;
-    padding: 22px;
 
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    background: rgba(255, 253, 245, 0.92);
 
-    border-left: 6px solid #16a34a;
+    border-radius: 22px;
+
+    padding: 24px;
+
+    border:
+
+        1px solid
+        rgba(130, 135, 0, 0.10);
+
+    border-left:
+
+        6px solid
+        var(--olive);
+
+    box-shadow: var(--shadow);
 
     transition:
-        transform 0.2s ease,
-        box-shadow 0.2s ease,
-        border-color 0.2s ease;
+
+        transform 0.3s ease,
+
+        box-shadow 0.3s ease,
+
+        border-color 0.3s ease;
+
+    position: relative;
+
+    overflow: hidden;
+
 }
+
+
+/* Cute corner decoration */
+
+.sensor-card::after {
+
+    content: "✦";
+
+    position: absolute;
+
+    right: 18px;
+
+    bottom: 12px;
+
+    font-size: 35px;
+
+    color: var(--peach);
+
+    opacity: 0.45;
+
+    pointer-events: none;
+
+}
+
 
 .sensor-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
-}
 
+    transform: translateY(-6px);
 
-/* Triggered card */
+    box-shadow: var(--shadow-hover);
 
-.sensor-card.triggered {
-    border-left-color: #dc2626;
 }
 
 
 /* ==========================================
-   SENSOR TOP SECTION
+   TRIGGERED CARD
+========================================== */
+
+.sensor-card.triggered {
+
+    border-left-color: var(--red);
+
+}
+
+
+/* ==========================================
+   SENSOR TOP
 ========================================== */
 
 .sensor-top {
+
     display: flex;
+
     align-items: center;
+
     justify-content: space-between;
-    gap: 10px;
+
+    gap: 12px;
+
 }
 
 
@@ -144,23 +465,46 @@ header p {
 ========================================== */
 
 .sensor-name {
+
     display: flex;
+
     align-items: center;
+
     gap: 12px;
+
 }
+
 
 .sensor-icon {
+
     font-size: 30px;
+
+    filter:
+        drop-shadow(
+            0 3px 3px
+            rgba(164, 48, 50, 0.15)
+        );
+
 }
+
 
 .sensor-name h3 {
+
     font-size: 17px;
+
+    color: var(--red);
+
 }
 
+
 .sensor-name p {
-    color: #64748b;
+
+    color: var(--soft-brown);
+
     font-size: 13px;
+
     margin-top: 4px;
+
 }
 
 
@@ -169,46 +513,76 @@ header p {
 ========================================== */
 
 .status {
+
     display: inline-flex;
+
     align-items: center;
+
     gap: 7px;
 
-    padding: 7px 11px;
+    padding: 8px 12px;
 
     border-radius: 30px;
 
     font-size: 13px;
+
     font-weight: bold;
 
     white-space: nowrap;
+
 }
 
 
-/* Safe */
+/* ==========================================
+   SAFE
+========================================== */
 
 .status.safe {
-    background: #dcfce7;
-    color: #166534;
+
+    background: var(--green);
+
+    color: var(--olive);
+
+    border: 1px solid
+        rgba(130, 135, 0, 0.12);
+
 }
 
 
-/* Triggered */
+/* ==========================================
+   TRIGGERED
+========================================== */
 
 .status.triggered {
-    background: #fee2e2;
-    color: #991b1b;
+
+    background: #F2C5C5;
+
+    color: var(--red);
+
+    border: 1px solid
+        rgba(164, 48, 50, 0.12);
+
 }
 
 
-/* Status dot */
+/* ==========================================
+   STATUS DOT
+========================================== */
 
 .status-dot {
+
     width: 9px;
+
     height: 9px;
 
     border-radius: 50%;
 
     background: currentColor;
+
+    box-shadow:
+        0 0 0 4px
+        rgba(130, 135, 0, 0.08);
+
 }
 
 
@@ -217,19 +591,26 @@ header p {
 ========================================== */
 
 .reading {
-    margin-top: 18px;
 
-    padding-top: 15px;
+    margin-top: 20px;
 
-    border-top: 1px solid #e5e7eb;
+    padding-top: 16px;
 
-    color: #475569;
+    border-top:
+        1px solid
+        rgba(130, 135, 0, 0.15);
+
+    color: var(--soft-brown);
 
     font-size: 14px;
+
 }
 
+
 .reading strong {
-    color: #1f2937;
+
+    color: var(--red);
+
 }
 
 
@@ -238,21 +619,34 @@ header p {
 ========================================== */
 
 .alarm-box {
-    margin-top: 30px;
 
-    background: white;
+    margin-top: 32px;
 
-    border-radius: 16px;
+    background:
+        rgba(242, 217, 164, 0.78);
 
-    padding: 25px;
+    border:
+
+        1px solid
+        rgba(130, 135, 0, 0.12);
+
+    border-radius: 22px;
+
+    padding: 28px;
 
     text-align: center;
 
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.06);
+    box-shadow: var(--shadow);
+
 }
 
+
 .alarm-box h2 {
-    margin-bottom: 15px;
+
+    margin-bottom: 17px;
+
+    color: var(--red);
+
 }
 
 
@@ -261,14 +655,16 @@ header p {
 ========================================== */
 
 .alarm-status {
+
     display: inline-flex;
 
     align-items: center;
+
     justify-content: center;
 
     gap: 10px;
 
-    padding: 14px 28px;
+    padding: 14px 30px;
 
     border-radius: 40px;
 
@@ -276,18 +672,35 @@ header p {
 
     font-weight: bold;
 
-    background: #dcfce7;
-    color: #166534;
+    background: var(--green);
+
+    color: var(--olive);
+
+    border:
+        1px solid
+        rgba(130, 135, 0, 0.15);
+
 }
 
 
-/* Alarm ON */
+/* ==========================================
+   ALARM ON
+========================================== */
 
 .alarm-status.on {
-    background: #fee2e2;
-    color: #991b1b;
 
-    animation: alarmPulse 0.8s infinite alternate;
+    background: var(--red);
+
+    color: var(--ivory);
+
+    animation:
+        alarmPulse 0.8s
+        infinite alternate;
+
+    box-shadow:
+        0 6px 20px
+        rgba(164, 48, 50, 0.25);
+
 }
 
 
@@ -298,12 +711,17 @@ header p {
 @keyframes alarmPulse {
 
     from {
+
         transform: scale(1);
+
     }
 
     to {
+
         transform: scale(1.04);
+
     }
+
 }
 
 
@@ -312,13 +730,15 @@ header p {
 ========================================== */
 
 .last-update {
+
     text-align: center;
 
-    color: #64748b;
+    color: var(--soft-brown);
 
     font-size: 13px;
 
-    margin-top: 25px;
+    margin-top: 28px;
+
 }
 
 
@@ -327,13 +747,54 @@ header p {
 ========================================== */
 
 footer {
+
     text-align: center;
 
-    padding: 25px 15px;
+    padding: 30px 15px;
 
-    color: #64748b;
+    margin-top: 45px;
+
+    background: var(--red);
+
+    color: var(--peach);
 
     font-size: 13px;
+
+    position: relative;
+
+}
+
+
+/* ==========================================
+   FLOATING SPARKLE ANIMATION
+========================================== */
+
+@keyframes sparkleFloat {
+
+    0% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-12px)
+            rotate(10deg);
+
+    }
+
+    100% {
+
+        transform:
+            translateY(0)
+            rotate(0deg);
+
+    }
+
 }
 
 
@@ -343,29 +804,97 @@ footer {
 
 @media (max-width: 700px) {
 
-    header h1 {
-        font-size: 24px;
+    header {
+
+        padding: 25px 15px;
+
     }
+
+
+    header h1 {
+
+        font-size: 24px;
+
+    }
+
+
+    header p {
+
+        font-size: 13px;
+
+    }
+
+
+    .container {
+
+        width: 90%;
+
+        margin: 25px auto;
+
+    }
+
 
     .sensor-grid {
+
         grid-template-columns: 1fr;
+
+        gap: 16px;
+
     }
+
+
+    .sensor-card {
+
+        padding: 20px;
+
+    }
+
 
     .sensor-top {
+
         align-items: flex-start;
+
     }
+
 
     .status {
+
         font-size: 11px;
+
+        padding: 7px 10px;
+
     }
+
 
     .sensor-name h3 {
+
         font-size: 15px;
+
     }
 
+
     .sensor-icon {
+
         font-size: 25px;
+
     }
+
+
+    .alarm-box {
+
+        padding: 22px 18px;
+
+    }
+
+
+    .alarm-status {
+
+        font-size: 16px;
+
+        padding: 13px 22px;
+
+    }
+
 }
 
 
@@ -376,598 +905,66 @@ footer {
 @media (max-width: 450px) {
 
     .container {
-        width: 94%;
+
+        width: 92%;
+
         margin: 20px auto;
+
     }
 
-    .sensor-card {
-        padding: 18px;
-    }
-
-    .sensor-top {
-        flex-direction: column;
-        align-items: flex-start;
-    }
-
-    .alarm-status {
-        width: 100%;
-    }
-}
-
-
-/* ==========================================
-   NEW COLOR PALETTE DESIGN
-   ========================================== */
-
-:root {
-
-    --ivory-mist: #FFFAE9;
-    --soft-peach: #F2D9A4;
-    --tea-green: #D2E5C5;
-    --brown-red: #A43032;
-    --olive: #828700;
-
-}
-
-
-/* ==========================================
-   BODY DESIGN
-========================================== */
-
-body {
-
-    background: var(--ivory-mist);
-
-    color: var(--brown-red);
-
-}
-
-
-/* ==========================================
-   HEADER DESIGN
-========================================== */
-
-header {
-
-    background: var(--brown-red);
-
-    color: var(--ivory-mist);
-
-    border-bottom: 5px solid var(--olive);
-
-}
-
-
-/* ==========================================
-   MAIN CONTAINER
-========================================== */
-
-.container {
-
-    position: relative;
-
-}
-
-
-/* ==========================================
-   DATE & TIME
-========================================== */
-
-.datetime {
-
-    background: var(--soft-peach);
-
-    border: 2px solid rgba(130, 135, 0, 0.2);
-
-    box-shadow:
-        0 6px 20px rgba(130, 135, 0, 0.15);
-
-}
-
-.datetime h2 {
-
-    color: var(--brown-red);
-
-}
-
-#date {
-
-    color: #77684f;
-
-}
-
-#time {
-
-    color: var(--olive);
-
-}
-
-
-/* ==========================================
-   SECTION TITLE
-========================================== */
-
-.section-title {
-
-    color: var(--brown-red);
-
-}
-
-
-/* ==========================================
-   SENSOR CARDS
-========================================== */
-
-.sensor-card {
-
-    background: #FFFDF3;
-
-    border-left-color: var(--olive);
-
-    box-shadow:
-        0 6px 18px rgba(130, 135, 0, 0.12);
-
-}
-
-.sensor-card:hover {
-
-    box-shadow:
-        0 10px 25px rgba(130, 135, 0, 0.20);
-
-}
-
-
-/* ==========================================
-   SENSOR TEXT
-========================================== */
-
-.sensor-name h3 {
-
-    color: var(--brown-red);
-
-}
-
-.sensor-name p {
-
-    color: #7b6b5c;
-
-}
-
-.reading {
-
-    border-top-color: rgba(130, 135, 0, 0.2);
-
-}
-
-.reading strong {
-
-    color: var(--olive);
-
-}
-
-
-/* ==========================================
-   SAFE STATUS
-========================================== */
-
-.status.safe {
-
-    background: var(--tea-green);
-
-    color: var(--olive);
-
-}
-
-
-/* ==========================================
-   TRIGGERED STATUS
-========================================== */
-
-.status.triggered {
-
-    background: #F2C5C5;
-
-    color: var(--brown-red);
-
-}
-
-
-/* ==========================================
-   TRIGGERED SENSOR CARD
-========================================== */
-
-.sensor-card.triggered {
-
-    border-left-color: var(--brown-red);
-
-}
-
-
-/* ==========================================
-   ALARM BOX
-========================================== */
-
-.alarm-box {
-
-    background: var(--soft-peach);
-
-    border: 2px solid rgba(130, 135, 0, 0.15);
-
-    box-shadow:
-        0 6px 20px rgba(130, 135, 0, 0.15);
-
-}
-
-.alarm-box h2 {
-
-    color: var(--brown-red);
-
-}
-
-
-/* ==========================================
-   SAFE ALARM
-========================================== */
-
-.alarm-status {
-
-    background: var(--tea-green);
-
-    color: var(--olive);
-
-}
-
-
-/* ==========================================
-   ACTIVE ALARM
-========================================== */
-
-.alarm-status.on {
-
-    background: var(--brown-red);
-
-    color: var(--ivory-mist);
-
-}
-
-
-/* ==========================================
-   FOOTER
-========================================== */
-
-footer {
-
-    background: var(--brown-red);
-
-    color: var(--soft-peach);
-
-}
-
-
-/* ==========================================
-   SOFT BACKGROUND GLOW
-========================================== */
-
-body::before {
-
-    content: "";
-
-    position: fixed;
-
-    width: 350px;
-
-    height: 350px;
-
-    background: var(--tea-green);
-
-    border-radius: 50%;
-
-    filter: blur(100px);
-
-    opacity: 0.45;
-
-    top: -150px;
-
-    right: -100px;
-
-    pointer-events: none;
-
-    z-index: -1;
-
-}
-
-body::after {
-
-    content: "";
-
-    position: fixed;
-
-    width: 300px;
-
-    height: 300px;
-
-    background: var(--soft-peach);
-
-    border-radius: 50%;
-
-    filter: blur(100px);
-
-    opacity: 0.5;
-
-    bottom: -120px;
-
-    left: -100px;
-
-    pointer-events: none;
-
-    z-index: -1;
-
-}
-
-/* ==========================================
-   FINAL PALETTE FINISH
-========================================== */
-
-body {
-    background:
-        radial-gradient(
-            circle at 85% 10%,
-            rgba(210, 229, 197, 0.8),
-            transparent 30%
-        ),
-        radial-gradient(
-            circle at 10% 90%,
-            rgba(242, 217, 164, 0.7),
-            transparent 35%
-        ),
-        #FFFAE9;
-}
-
-
-/* ==========================================
-   HEADER
-========================================== */
-
-header {
-    background: rgba(164, 48, 50, 0.96);
-    padding: 28px 20px;
-    border-bottom: 5px solid #828700;
-
-    box-shadow:
-        0 8px 25px rgba(164, 48, 50, 0.18);
-}
-
-header h1 {
-    color: #FFFAE9;
-}
-
-header p {
-    color: #F2D9A4;
-}
-
-
-/* ==========================================
-   MAIN CONTAINER
-========================================== */
-
-.container {
-    max-width: 1100px;
-}
-
-
-/* ==========================================
-   DATE & TIME
-========================================== */
-
-.datetime {
-    background: rgba(242, 217, 164, 0.85);
-
-    border: 1px solid rgba(130, 135, 0, 0.15);
-
-    box-shadow:
-        0 8px 25px rgba(130, 135, 0, 0.12);
-}
-
-.datetime h2 {
-    color: #A43032;
-}
-
-#date {
-    color: #77684F;
-}
-
-#time {
-    color: #828700;
-}
-
-
-/* ==========================================
-   SECTION TITLE
-========================================== */
-
-.section-title {
-    color: #A43032;
-}
-
-
-/* ==========================================
-   SENSOR GRID
-========================================== */
-
-.sensor-grid {
-    gap: 22px;
-}
-
-
-/* ==========================================
-   SENSOR CARDS
-========================================== */
-
-.sensor-card {
-    background: rgba(255, 253, 243, 0.95);
-
-    border-left: 6px solid #828700;
-
-    border-radius: 20px;
-
-    box-shadow:
-        0 8px 25px rgba(130, 135, 0, 0.12);
-
-    transition:
-        transform 0.3s ease,
-        box-shadow 0.3s ease;
-}
-
-.sensor-card:hover {
-    transform: translateY(-6px);
-
-    box-shadow:
-        0 14px 30px rgba(130, 135, 0, 0.18);
-}
-
-
-/* ==========================================
-   SENSOR ICON
-========================================== */
-
-.sensor-icon {
-    color: #A43032;
-}
-
-
-/* ==========================================
-   SENSOR NAME
-========================================== */
-
-.sensor-name h3 {
-    color: #A43032;
-}
-
-.sensor-name p {
-    color: #77684F;
-}
-
-
-/* ==========================================
-   SAFE STATUS
-========================================== */
-
-.status.safe {
-    background: #D2E5C5;
-    color: #828700;
-}
-
-
-/* ==========================================
-   TRIGGERED STATUS
-========================================== */
-
-.status.triggered {
-    background: #F2C5C5;
-    color: #A43032;
-}
-
-
-/* ==========================================
-   READING
-========================================== */
-
-.reading {
-    border-top: 1px solid rgba(130, 135, 0, 0.18);
-    color: #77684F;
-}
-
-.reading strong {
-    color: #A43032;
-}
-
-
-/* ==========================================
-   ALARM BOX
-========================================== */
-
-.alarm-box {
-    background: rgba(242, 217, 164, 0.85);
-
-    border-radius: 20px;
-
-    border: 1px solid rgba(130, 135, 0, 0.15);
-
-    box-shadow:
-        0 8px 25px rgba(130, 135, 0, 0.12);
-}
-
-.alarm-box h2 {
-    color: #A43032;
-}
-
-
-/* ==========================================
-   ALARM STATUS
-========================================== */
-
-.alarm-status {
-    background: #D2E5C5;
-    color: #828700;
-}
-
-.alarm-status.on {
-    background: #A43032;
-    color: #FFFAE9;
-}
-
-
-/* ==========================================
-   LAST UPDATE
-========================================== */
-
-.last-update {
-    color: #77684F;
-}
-
-
-/* ==========================================
-   FOOTER
-========================================== */
-
-footer {
-    background: #A43032;
-    color: #F2D9A4;
-}
-
-
-/* ==========================================
-   MOBILE
-========================================== */
-
-@media (max-width: 700px) {
-
-    header {
-        padding: 22px 15px;
-    }
-
-    header h1 {
-        font-size: 24px;
-    }
 
     .datetime {
-        padding: 18px;
+
+        padding: 17px;
+
     }
 
-    .sensor-grid {
-        gap: 15px;
+
+    .datetime::after {
+
+        font-size: 22px;
+
+        right: 14px;
+
     }
 
-}
-
-@media (max-width: 450px) {
-
-    .container {
-        width: 92%;
-    }
 
     .sensor-card {
+
+        padding: 18px;
+
         border-left-width: 5px;
+
+    }
+
+
+    .sensor-top {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+    }
+
+
+    .status {
+
+        font-size: 12px;
+
+    }
+
+
+    .alarm-status {
+
+        width: 100%;
+
+    }
+
+
+    .section-title {
+
+        font-size: 20px;
+
     }
 
 }
